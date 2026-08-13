@@ -1,0 +1,66 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "1c-docs": {
+      "path": ".opencode/docs",
+      "description": "Спецификации XML-форматов 1С, JSON DSL, паттерны форм, гайды по объектам конфигурации"
+    }
+  },
+  "mcp": {
+    "rlm-tools-bsl": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9000/mcp",
+      "enabled": true
+    },
+    "bsl-lsp-bridge": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-lsp-dev1c", "mcp-lsp-bridge"],
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "enabled": true
+    },
+    "context-mode": {
+      "type": "local",
+      "command": ["context-mode"],
+      "enabled": true
+    },
+    "1c-help": {
+      "type": "remote",
+      "url": "http://YOUR_SERVER:8003/mcp",
+      "enabled": false
+    },
+    "1c-ssl": {
+      "type": "remote",
+      "url": "http://YOUR_SERVER:8008/mcp",
+      "enabled": false
+    },
+    "1c-templates": {
+      "type": "remote",
+      "url": "http://YOUR_SERVER:8004/mcp",
+      "enabled": false
+    },
+    "1c-syntax-checker": {
+      "type": "remote",
+      "url": "http://YOUR_SERVER:8002/mcp",
+      "enabled": false
+    },
+    "1c-code-checker": {
+      "type": "remote",
+      "url": "http://YOUR_SERVER:8007/mcp",
+      "enabled": false
+    },
+    "1c-forms": {
+      "type": "remote",
+      "url": "http://YOUR_SERVER:8011/mcp",
+      "enabled": false
+    },
+    "edt-mcp": {
+      "type": "remote",
+      "url": "http://YOUR_EDT_SERVER:8765/mcp",
+      "enabled": false
+    }
+  }
+}

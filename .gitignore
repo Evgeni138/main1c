@@ -1,0 +1,27 @@
+# 1C binaries (intermediate/working files)
+*.dt
+
+# Built artifacts in dist/ are tracked (for distribution)
+# All other CF/CFE/EPF/ERF outside dist/ are ignored
+*.cf
+*.cfe
+*.epf
+*.erf
+!dist/*.cf
+!dist/*.cfe
+!dist/*.epf
+!dist/*.erf
+
+# Credentials (contains passwords)
+.v8-project.json
+
+# Logs and temp
+*.log
+tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Separate project (own git repository)
+mcp-bsl-lsp-bridge/

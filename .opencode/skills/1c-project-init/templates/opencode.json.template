@@ -1,0 +1,66 @@
+﻿{
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "1c-docs": {
+      "path": ".opencode/docs",
+      "description": "Спецификации XML-форматов 1С, JSON DSL, паттерны форм, гайды по объектам конфигурации"
+    }
+  },
+  "mcp": {
+    "1c-help": {
+      "type": "remote",
+      "url": "http://192.168.0.104:8003/mcp",
+      "enabled": true
+    },
+    "1c-ssl": {
+      "type": "remote",
+      "url": "http://192.168.0.104:8008/mcp",
+      "enabled": true
+    },
+    "1c-templates": {
+      "type": "remote",
+      "url": "http://192.168.0.104:8004/mcp",
+      "enabled": true
+    },
+    "1c-syntax-checker": {
+      "type": "remote",
+      "url": "http://192.168.0.104:8002/mcp",
+      "enabled": true
+    },
+    "1c-code-checker": {
+      "type": "remote",
+      "url": "http://192.168.0.104:8007/mcp",
+      "enabled": true
+    },
+    "1c-forms": {
+      "type": "remote",
+      "url": "http://192.168.0.104:8011/mcp",
+      "enabled": true
+    },
+    "1c-codemetadata": {
+      "type": "remote",
+      "url": "{{CODEMETADATA_URL}}",
+      "enabled": true
+    },
+    "1c-ai-debug": {
+      "type": "local",
+      "command": "python",
+      "args": [
+        "C:/Users/Arman/workspace/ai/1c-ai-debug-extension/mcp-1c-bridge.py",
+        "--url", "http://192.168.0.107:{{WEB_PORT}}/{{PUBLICATION}}/hs/ai",
+        "--user", "{{ADMIN_USER}}",
+        "--password", "{{ADMIN_PWD}}"
+      ]
+    },
+    "playwright": {
+      "type": "local",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--timeout", "500"]
+    },
+    "mcp-bsl-lsp": {
+      "type": "local",
+      "command": "ssh",
+      "args": ["root@192.168.0.101", "docker exec -i mcp-lsp-{{PROJECT_NAME}} /usr/bin/mcp-lsp-bridge mcp"]
+    }
+  }
+}
