@@ -27,5 +27,8 @@ tmp/
 .DS_Store
 Thumbs.db
 
+# Configuration source (not versioned)
+src/
+
 # Separate project (own git repository)
 mcp-bsl-lsp-bridge/
